@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For My Dear Bayko 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Noto+Serif+Devanagari:wght@500;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #d81b60;
+      --rose-light: #ff6b9d;
+      --deep: #590d22;
+      --glass: rgba(255, 255, 255, 0.72);
+      --border: rgba(255, 255, 255, 0.88);
+      --shadow: 0 18px 45px rgba(216, 27, 96, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(-45deg, #ffd1dc, #ffe4ec, #ffb3c6, #f8bbd0, #ffc2d4);
+      background-size: 400% 400%;
+      animation: romanticSky 14s ease infinite;
+      color: var(--deep);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      overflow-x: hidden;
+    }
+
+    @keyframes romanticSky {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Soft Glowing Bokeh Orbs */
+    .bokeh-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.55;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+    .orb.o1 { width: 280px; height: 280px; background: #ff8fab; top: -60px; left: -60px; }
+    .orb.o2 { width: 320px; height: 320px; background: #fff0f5; bottom: -80px; right: -60px; animation-delay: -5s; }
+    .orb.o3 { width: 220px; height: 220px; background: #ff5d8f; top: 45%; left: 60%; opacity: 0.3; animation-delay: -9s; }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(35px, -30px) scale(1.15); }
+    }
+
+    /* Floating Hearts, Petals & Sparkles */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bg-particle {
+      position: absolute;
+      bottom: -40px;
+      animation: floatUp linear infinite;
+      user-select: none;
+      filter: drop-shadow(0 0 6px rgba(255, 107, 157, 0.45));
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      50% { transform: translateY(-55vh) translateX(18px) rotate(15deg); }
+      100% { transform: translateY(-112vh) translateX(-14px) rotate(-15deg); opacity: 0; }
+    }
+
+    /* Main Glass Card */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 500px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid var(--border);
+      border-radius: 30px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow), inset 0 0 25px rgba(255, 255, 255, 0.65);
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: fadeUp 0.5s ease;
+    }
+    .card.active { display: flex; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .pill {
+      background: rgba(255, 240, 245, 0.9);
+      color: var(--rose);
+      border: 1px solid #ffb3c6;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: var(--rose);
+      line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(255, 107, 157, 0.25);
+    }
+    h2 {
+      font-size: 1.4rem;
+      color: var(--rose);
+      font-weight: 700;
+    }
+    p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #6b2137;
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff758f, #d81b60);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(216, 27, 96, 0.32);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    button:hover { box-shadow: 0 10px 24px rgba(216, 27, 96, 0.42); }
+    button:active { transform: scale(0.96); }
+    button.soft {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--rose);
+      border: 1.5px solid #ffb3c6;
+      box-shadow: none;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+    }
+
+    /* LEVEL 1: PHOTO PUZZLE */
+    .puzzle-board {
+      width: 288px;
+      height: 288px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #ffb3c6;
+      padding: 4px;
+      border-radius: 18px;
+      box-shadow: 0 8px 22px rgba(216, 27, 96, 0.18);
+    }
+    .tile {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background-size: 300% 300%;
+      cursor: pointer;
+      transition: transform 0.15s, outline 0.15s;
+    }
+    .tile.selected {
+      outline: 3px solid #fff;
+      transform: scale(0.94);
+      box-shadow: 0 0 12px var(--rose);
+    }
+
+    /* LETTER & VIDEO REWARDS */
+    .letter-img {
+      width: 100%;
+      height: auto;
+      max-height: 75vh;
+      border-radius: 16px;
+      border: 3px solid #fff;
+      box-shadow: 0 12px 28px rgba(216, 27, 96, 0.22);
+      object-fit: contain;
+      background: #fff8f0;
+    }
+    video {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 18px;
+      border: 3px solid #fff;
+      background: #2b0712;
+      box-shadow: 0 10px 24px rgba(216, 27, 96, 0.24);
+    }
+
+    /* LEVEL 2: STEP-BY-STEP DRAWING */
+    .step-box {
+      background: rgba(255, 240, 245, 0.9);
+      border: 1.5px solid #ffb3c6;
+      border-radius: 16px;
+      padding: 12px 14px;
+      width: 100%;
+      font-size: 0.92rem;
+      color: var(--deep);
+    }
+    .canvas-stack {
+      position: relative;
+      width: 310px;
+      height: 270px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2.5px solid #ff8fab;
+      background: #fff;
+      touch-action: none;
+    }
+    .canvas-stack canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #guide-canvas { pointer-events: none; }
+
+    .draw-tools {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #ffb3c6;
+      cursor: pointer;
+    }
+    .swatch.active { box-shadow: 0 0 0 3px var(--rose); transform: scale(1.12); }
+
+    /* LEVEL 3: BOW & ARROW */
+    #bow-canvas {
+      width: 320px;
+      height: 300px;
+      border-radius: 18px;
+      border: 2.5px solid #ff8fab;
+      background: linear-gradient(180deg, #fff5f8 0%, #ffe0ec 100%);
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .score-bar {
+      font-weight: 700;
+      color: var(--rose);
+      font-size: 1.05rem;
+    }
+
+    /* FINAL POEM & LOVE BANNER (HIDDEN UNTIL FINAL VIDEO ENDS) */
+    .finale-reveal {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      animation: revealLove 0.9s ease forwards;
+    }
+    .finale-reveal.show { display: flex; }
+
+    .poem-card {
+      width: 100%;
+      background: rgba(255, 245, 249, 0.92);
+      border: 1.5px solid #ffb3c6;
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: inset 0 0 18px rgba(255, 179, 198, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .poem-stanza {
+      font-family: 'Noto Serif Devanagari', serif;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: #590d22;
+      font-weight: 500;
+    }
+
+    .love-banner {
+      background: linear-gradient(135deg, #ff758f, #d81b60);
+      color: #fff;
+      padding: 20px 18px;
+      border-radius: 22px;
+      width: 100%;
+      box-shadow: 0 14px 30px rgba(216, 27, 96, 0.38);
+      animation: heartbeat 1.8s infinite;
+    }
+    .love-banner h1 {
+      color: #fff;
+      font-size: 2.25rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    @keyframes revealLove {
+      from { opacity: 0; transform: scale(0.92) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Romantic Glowing Bokeh + Floating Hearts Background -->
+  <div class="bokeh-wrap">
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+  </div>
+  <div class="hearts-bg" id="hearts-bg"></div>
+
+  <!-- SCREEN 1: WELCOME -->
+  <section id="screen-welcome" class="card active">
+    <span class="pill">💖 A Little Surprise For You</span>
+    <h1>Hey My Favorite Person 🌸</h1>
+    <p>
+      I made a tiny world of games and surprises just for you.
+      Every level you clear unlocks something special waiting on the other side.
+      Ready to play, my love?
+    </p>
+    <button onclick="showScreen('screen-puzzle')">Start Our Journey ✨</button>
+  </section>
+
+  <!-- SCREEN 2: LEVEL 1 - PHOTO PUZZLE -->
+  <section id="screen-puzzle" class="card">
+    <span class="pill">Level 1 of 3 • Photo Puzzle</span>
+    <h2>Fix Our Picture 🧩</h2>
+    <p>Tap two pieces to swap them until the photo is complete!</p>
+    <div class="puzzle-board" id="puzzle-board"></div>
+    <p id="puzzle-status" style="font-weight:700; color:var(--rose); min-height:22px;"></p>
+  </section>
+
+  <!-- SCREEN 3: LETTER REWARD -->
+  <section id="screen-letter" class="card">
+    <span class="pill">💌 A Letter For You</span>
+    <h2>You Did It! 💖</h2>
+    <img id="letter-img" class="letter-img" alt="Love Letter" />
+    <button onclick="startDrawingGame()">Next Game: Draw Together 👻</button>
+  </section>
+
+  <!-- SCREEN 4: LEVEL 2 - STEP-BY-STEP GHOST DRAWING -->
+  <section id="screen-draw" class="card">
+    <span class="pill">Level 2 of 3 • Step-by-Step Drawing</span>
+    <h2>Draw 2 Hugging Ghosts 👻💞</h2>
+    <div class="step-box" id="draw-instruction"></div>
+
+    <div class="canvas-stack">
+      <canvas id="guide-canvas" width="310" height="270"></canvas>
+      <canvas id="draw-canvas" width="310" height="270"></canvas>
+    </div>
+
+    <div class="draw-tools">
+      <div class="swatch active" style="background:#590d22" onclick="setPen('#590d22', this)"></div>
+      <div class="swatch" style="background:#d81b60" onclick="setPen('#d81b60', this)"></div>
+      <div class="swatch" style="background:#ff8fab" onclick="setPen('#ff8fab', this)"></div>
+      <div class="swatch" style="background:#3a86ff" onclick="setPen('#3a86ff', this)"></div>
+      <button class="soft" onclick="clearDrawing()">Clear</button>
+    </div>
+
+    <div style="display:flex; gap:10px;">
+      <button class="soft" id="prev-step-btn" onclick="changeStep(-1)" style="display:none;">← Back</button>
+      <button id="next-step-btn" onclick="changeStep(1)">Next Step →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 5: SINGING VIDEO REWARD -->
+  <section id="screen-sing" class="card">
+    <span class="pill">🎵 Surprise #2 Unlocked</span>
+    <h2>A Song Just For You 🎶</h2>
+    <video id="sing-video-el" controls playsinline></video>
+    <p>When you're ready, let's play the final game!</p>
+    <button onclick="startBowGame()">Final Game: Bow & Arrow 🏹</button>
+  </section>
+
+  <!-- SCREEN 6: LEVEL 3 - BOW & ARROW -->
+  <section id="screen-bow" class="card">
+    <span class="pill">Level 3 of 3 • Cupid's Bow</span>
+    <h2>Hit 7 Hearts! 💘</h2>
+    <p>Tap or click anywhere on the screen to aim and shoot an arrow at the floating hearts.</p>
+    <div class="score-bar">Hearts Hit: <span id="bow-score">0</span> / 7</div>
+    <canvas id="bow-canvas" width="320" height="300"></canvas>
+  </section>
+
+  <!-- SCREEN 7: GRAND FINALE (FINAL VIDEO -> THEN POEM & LOVE MESSAGE) -->
+  <section id="screen-finale" class="card">
+    <span class="pill">👑 Final Surprise</span>
+    <video id="final-video-el" controls playsinline></video>
+    <p id="watch-hint" style="font-size:0.9rem; color:var(--rose); font-weight:700;">
+      Watch till the very end for my final message... 💖
+    </p>
+
+    <div id="finale-reveal" class="finale-reveal">
+      <div class="poem-card">
+        <p class="poem-stanza">
+          तू म्हणजे पहिल्या पावसाचा ओलावा,<br>
+          रणरणत्या या उन्हातला शांत विसावा,<br>
+          जगण्याच्या धावपळीत तुझाच आधार मिळावा,<br>
+          संपूर्ण आयुष्यभर असाच गारवा लाभावा.
+        </p>
+        <p class="poem-stanza">
+          तू म्हणजे भिजलेल्या मातीचा मंद सुवास,<br>
+          कधीही न मिटणारा आपल्यातला गोड सहवास,<br>
+          सगळ्या या जगामध्ये माझी लाली तूच खास,<br>
+          तुझ्याविना अधुरा वाटतो माझा प्रत्येक श्वास.
+        </p>
+        <p class="poem-stanza">
+          तू म्हणजे थंडगार वाऱ्यातला उबदार हात,<br>
+          रिमझिमणाऱ्या सरींसवे, आपली निवांत रात,<br>
+          कितीही काळजी साठू दे बायको माझ्या मनात,<br>
+          तुझ्या एका हसण्यानं होते सुखाचीच बरसात.
+        </p>
+        <p class="poem-stanza">
+          कधी आला जरी रुसवा, तरी पुन्हा तोच पाऊस बरसावा,<br>
+          प्रत्येक नव्या पहाटेला सुगंध तुझ्याच नावाचा असावा,<br>
+          बदलतील ऋतू अन् सरतील वर्षं, गोडवा हा कायम राहावा,<br>
+          माझ्यासाठी मात्र, तू म्हणजे पहिल्या पावसाचा ओलावा.
+        </p>
+      </div>
+
+      <div class="love-banner">
+        <h1>I love you my dear bayko ❤️</h1>
+      </div>
+
+      <button class="soft" onclick="location.reload()">Play Again ↻</button>
+    </div>
+  </section>
+
+  <script>
+    // =====================================================
+    // YOUR MEDIA FILENAMES (KEEP IN SAME FOLDER AS index.html)
+    // =====================================================
+    const ASSETS = {
+      puzzleImage: "puzzle.jpg",   // Level 1 puzzle photo
+      letterImage: "letter.webp",  // Letter shown after Level 1
+      singVideo:   "sing.mp4",     // Singing video after Ghost Drawing
+      finalVideo:  "final.mp4"     // Final video after Bow & Arrow
+    };
+
+    document.getElementById('letter-img').src = ASSETS.letterImage;
+    document.getElementById('sing-video-el').src = ASSETS.singVideo;
+    const finalVideoEl = document.getElementById('final-video-el');
+    finalVideoEl.src = ASSETS.finalVideo;
+
+    // Show the poem & "I love you my dear bayko ❤️" ONLY after final.mp4 ends
+    finalVideoEl.addEventListener('ended', () => {
+      document.getElementById('watch-hint').style.display = 'none';
+      document.getElementById('finale-reveal').classList.add('show');
+      spawnCelebrationHearts();
+    });
+
+    // =====================================================
+    // ROMANTIC FLOATING PARTICLES BACKGROUND
+    // =====================================================
+    const heartsBg = document.getElementById('hearts-bg');
+    const symbols = ['💖', '🌸', '✨', '💕', '❤️', '🌷', '💗'];
+
+    function createParticle(fast = false) {
+      const p = document.createElement('div');
+      p.className = 'bg-particle';
+      p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      p.style.left = Math.random() * 100 + '%';
+      p.style.fontSize = (14 + Math.random() * 22) + 'px';
+      p.style.animationDuration = (fast ? 3 + Math.random() * 3 : 8 + Math.random() * 9) + 's';
+      p.style.animationDelay = fast ? '0s' : (-Math.random() * 12) + 's';
+      heartsBg.appendChild(p);
+      if (fast) setTimeout(() => p.remove(), 6500);
+    }
+
+    for (let i = 0; i < 30; i++) createParticle(false);
+
+    function spawnCelebrationHearts() {
+      for (let i = 0; i < 24; i++) {
+        setTimeout(() => createParticle(true), i * 90);
+      }
+    }
+
+    // =====================================================
+    // SCREEN NAVIGATION
+    // =====================================================
+    function showScreen(id) {
+      document.querySelectorAll('video').forEach(v => v.pause());
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // =====================================================
+    // LEVEL 1: 3x3 PHOTO SWAP PUZZLE
+    // =====================================================
+    let puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let selectedTile = null;
+
+    function initPuzzle() {
+      do {
+        puzzleOrder.sort(() => Math.random() - 0.5);
+      } while (puzzleOrder.every((v, i) => v === i));
+      renderPuzzle();
+    }
+
+    function renderPuzzle() {
+      const board = document.getElementById('puzzle-board');
+      board.innerHTML = '';
+      puzzleOrder.forEach((pieceIdx, posIdx) => {
+        const tile = document.createElement('div');
+        tile.className = 'tile' + (selectedTile === posIdx ? ' selected' : '');
+        const col = pieceIdx % 3;
+        const row = Math.floor(pieceIdx / 3);
+        tile.style.backgroundImage = `url("${ASSETS.puzzleImage}")`;
+        tile.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+
+        tile.onclick = () => {
+          if (selectedTile === null) {
+            selectedTile = posIdx;
+            renderPuzzle();
+          } else {
+            [puzzleOrder[selectedTile], puzzleOrder[posIdx]] = [puzzleOrder[posIdx], puzzleOrder[selectedTile]];
+            selectedTile = null;
+            renderPuzzle();
+            checkPuzzleWin();
+          }
+        };
+        board.appendChild(tile);
+      });
+    }
+
+    function checkPuzzleWin() {
+      if (puzzleOrder.every((v, i) => v === i)) {
+        document.getElementById('puzzle-status').textContent = "Perfect! Opening your letter... 💌";
+        setTimeout(() => showScreen('screen-letter'), 900);
+      }
+    }
+    initPuzzle();
+
+    // =====================================================
+    // LEVEL 2: STEP-BY-STEP HUGGING GHOSTS DRAWING
+    // =====================================================
+    const DRAW_STEPS = [
+      "<b>Step 1 of 4:</b> Trace the <b>left cute ghost</b> — a soft arch with a wavy bottom!",
+      "<b>Step 2 of 4:</b> Now draw the <b>right cute ghost</b> leaning in to hug, with little arms wrapped around each other!",
+      "<b>Step 3 of 4:</b> Give both ghosts <b>cute eyes, tiny smiles, and rosy cheeks</b>.",
+      "<b>Step 4 of 4:</b> Draw <b>one big heart</b> all the way around both hugging ghosts! ❤️"
+    ];
+
+    let currentStep = 0;
+    let penColor = '#590d22';
+    let drawing = false;
+
+    const guideCanvas = document.getElementById('guide-canvas');
+    const gCtx = guideCanvas.getContext('2d');
+    const drawCanvas = document.getElementById('draw-canvas');
+    const dCtx = drawCanvas.getContext('2d');
+
+    function startDrawingGame() {
+      currentStep = 0;
+      showScreen('screen-draw');
+      updateDrawStep();
+    }
+
+    function setPen(color, el) {
+      penColor = color;
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function clearDrawing() {
+      dCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+    }
+
+    function updateDrawStep() {
+      document.getElementById('draw-instruction').innerHTML = DRAW_STEPS[currentStep];
+      document.getElementById('prev-step-btn').style.display = currentStep > 0 ? 'inline-block' : 'none';
+      document.getElementById('next-step-btn').textContent =
+        currentStep === DRAW_STEPS.length - 1 ? "Finish & Unlock Song 🎵" : "Next Step →";
+      drawGuide(currentStep);
+    }
+
+    function changeStep(dir) {
+      if (dir === 1 && currentStep === DRAW_STEPS.length - 1) {
+        showScreen('screen-sing');
+        return;
+      }
+      currentStep = Math.max(0, Math.min(DRAW_STEPS.length - 1, currentStep + dir));
+      updateDrawStep();
+    }
+
+    function drawGuide(step) {
+      gCtx.clearRect(0, 0, guideCanvas.width, guideCanvas.height);
+      gCtx.save();
+      gCtx.strokeStyle = 'rgba(216, 27, 96, 0.32)';
+      gCtx.lineWidth = 2.5;
+      gCtx.setLineDash([5, 5]);
+
+      gCtx.beginPath();
+      gCtx.arc(125, 130, 32, Math.PI, 0);
+      gCtx.lineTo(157, 190);
+      gCtx.quadraticCurveTo(146, 180, 136, 190);
+      gCtx.quadraticCurveTo(125, 180, 114, 190);
+      gCtx.quadraticCurveTo(103, 180, 93, 190);
+      gCtx.closePath();
+      gCtx.stroke();
+
+      if (step >= 1) {
+        gCtx.beginPath();
+        gCtx.arc(185, 130, 32, Math.PI, 0);
+        gCtx.lineTo(217, 190);
+        gCtx.quadraticCurveTo(206, 180, 196, 190);
+        gCtx.quadraticCurveTo(185, 180, 174, 190);
+        gCtx.quadraticCurveTo(163, 180, 153, 190);
+        gCtx.closePath();
+        gCtx.stroke();
+
+        gCtx.beginPath();
+        gCtx.moveTo(145, 148);
+        gCtx.quadraticCurveTo(165, 158, 178, 148);
+        gCtx.stroke();
+      }
+
+      if (step >= 2) {
+        gCtx.setLineDash([]);
+        gCtx.fillStyle = 'rgba(216, 27, 96, 0.3)';
+        [[115,126],[133,126],[177,126],[195,126]].forEach(([x,y]) => {
+          gCtx.beginPath(); gCtx.arc(x, y, 3, 0, Math.PI * 2); gCtx.fill();
+        });
+      }
+
+      if (step >= 3) {
+        gCtx.setLineDash([6, 6]);
+        gCtx.strokeStyle = 'rgba(216, 27, 96, 0.45)';
+        gCtx.beginPath();
+        gCtx.moveTo(155, 248);
+        gCtx.bezierCurveTo(30, 180, 20, 50, 100, 42);
+        gCtx.bezierCurveTo(135, 38, 150, 68, 155, 82);
+        gCtx.bezierCurveTo(160, 68, 175, 38, 210, 42);
+        gCtx.bezierCurveTo(290, 50, 280, 180, 155, 248);
+        gCtx.stroke();
+      }
+      gCtx.restore();
+    }
+
+    function getPos(e, canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function startStroke(e) {
+      e.preventDefault();
+      drawing = true;
+      const p = getPos(e, drawCanvas);
+      dCtx.beginPath();
+      dCtx.moveTo(p.x, p.y);
+    }
+    function moveStroke(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e, drawCanvas);
+      dCtx.lineWidth = 4;
+      dCtx.lineCap = 'round';
+      dCtx.strokeStyle = penColor;
+      dCtx.lineTo(p.x, p.y);
+      dCtx.stroke();
+    }
+    function endStroke() { drawing = false; }
+
+    drawCanvas.addEventListener('mousedown', startStroke);
+    drawCanvas.addEventListener('mousemove', moveStroke);
+    window.addEventListener('mouseup', endStroke);
+    drawCanvas.addEventListener('touchstart', startStroke, { passive: false });
+    drawCanvas.addEventListener('touchmove', moveStroke, { passive: false });
+    window.addEventListener('touchend', endStroke);
+
+    // =====================================================
+    // LEVEL 3: BOW & ARROW (HIT 7 HEARTS)
+    // =====================================================
+    const bowCanvas = document.getElementById('bow-canvas');
+    const bCtx = bowCanvas.getContext('2d');
+    let bowRunning = false;
+    let bowScore = 0;
+    let aimAngle = 0;
+    let arrows = [];
+    let targets = [];
+
+    function startBowGame() {
+      showScreen('screen-bow');
+      bowScore = 0;
+      arrows = [];
+      targets = [];
+      document.getElementById('bow-score').textContent = '0';
+      for (let i = 0; i < 3; i++) spawnTarget();
+      if (!bowRunning) {
+        bowRunning = true;
+        requestAnimationFrame(bowLoop);
+      }
+    }
+
+    function spawnTarget() {
+      targets.push({
+        x: 195 + Math.random() * 95,
+        y: 40 + Math.random() * 220,
+        vy: (Math.random() > 0.5 ? 1 : -1) * (1.1 + Math.random() * 1.1),
+        r: 18
+      });
+    }
+
+    function shootAt(e) {
+      if (!bowRunning || bowScore >= 7) return;
+      e.preventDefault();
+      const p = getPos(e, bowCanvas);
+      aimAngle = Math.atan2(p.y - 150, p.x - 42);
+      arrows.push({
+        x: 42,
+        y: 150,
+        vx: Math.cos(aimAngle) * 7.5,
+        vy: Math.sin(aimAngle) * 7.5,
+        angle: aimAngle
+      });
+    }
+
+    bowCanvas.addEventListener('mousedown', shootAt);
+    bowCanvas.addEventListener('touchstart', shootAt, { passive: false });
+
+    function bowLoop() {
+      if (!bowRunning) return;
+      bCtx.clearRect(0, 0, bowCanvas.width, bowCanvas.height);
+
+      bCtx.save();
+      bCtx.translate(42, 150);
+      bCtx.rotate(aimAngle);
+      bCtx.strokeStyle = '#9d0208';
+      bCtx.lineWidth = 4;
+      bCtx.beginPath();
+      bCtx.arc(0, 0, 26, -Math.PI / 2.3, Math.PI / 2.3);
+      bCtx.stroke();
+      bCtx.strokeStyle = '#ffb3c6';
+      bCtx.lineWidth = 1.5;
+      bCtx.beginPath();
+      bCtx.moveTo(5, -24);
+      bCtx.lineTo(5, 24);
+      bCtx.stroke();
+      bCtx.restore();
+
+      bCtx.font = '28px serif';
+      bCtx.textAlign = 'center';
+      bCtx.textBaseline = 'middle';
+      targets.forEach(t => {
+        t.y += t.vy;
+        if (t.y < 28 || t.y > 272) t.vy *= -1;
+        bCtx.fillText('❤️', t.x, t.y);
+      });
+
+      for (let i = arrows.length - 1; i >= 0; i--) {
+        const a = arrows[i];
+        a.x += a.vx;
+        a.y += a.vy;
+
+        bCtx.save();
+        bCtx.translate(a.x, a.y);
+        bCtx.rotate(a.angle);
+        bCtx.strokeStyle = '#590d22';
+        bCtx.lineWidth = 3;
+        bCtx.beginPath();
+        bCtx.moveTo(-14, 0);
+        bCtx.lineTo(12, 0);
+        bCtx.stroke();
+        bCtx.fillStyle = '#d81b60';
+        bCtx.beginPath();
+        bCtx.moveTo(14, 0);
+        bCtx.lineTo(6, -5);
+        bCtx.lineTo(6, 5);
+        bCtx.closePath();
+        bCtx.fill();
+        bCtx.restore();
+
+        let hit = false;
+        for (let j = targets.length - 1; j >= 0; j--) {
+          const t = targets[j];
+          if (Math.hypot(a.x - t.x, a.y - t.y) < t.r + 8) {
+            targets.splice(j, 1);
+            spawnTarget();
+            bowScore++;
+            document.getElementById('bow-score').textContent = bowScore;
+            hit = true;
+            if (bowScore >= 7) {
+              bowRunning = false;
+              setTimeout(() => showScreen('screen-finale'), 650);
+            }
+            break;
+          }
+        }
+
+        if (hit || a.x > 340 || a.x < -20 || a.y > 320 || a.y < -20) {
+          arrows.splice(i, 1);
+        }
+      }
+
+      if (bowRunning) requestAnimationFrame(bowLoop);
+    }
+  </script>
+</body>
+</html>
